@@ -138,17 +138,17 @@ Sur mon <a href="projects.qmd" style="color: #0056b3; text-decoration: underline
 :::::::::::::::::
 ::::::::::::::::::
 
-:::::: {.band .band-azul}
-::::: band-inner
+::::: {.band .band-azul}
+:::: band-inner
 ## Outils que j'utilise
 
 ::: pills
-[R]{.pill .p1} [Python]{.pill .p2} [Quarto]{.pill .p1} [RStudio]{.pill .p2} [SQL]{.pill .p1} [Tableau]{.pill .p2} [QGIS]{.pill .p1}
+[R]{.pill .p1} [Python]{.pill .p2} [Quarto]{.pill .p1} [RStudio]{.pill .p2} [SQL]{.pill .p1} [Tableau]{.pill .p2} [QGIS]{.pill .p1}[RShiny]{.pill .p2}
 :::
 
 [Voir le portfolio](projects.qmd){.btn .btn-primary .btn-grande}
+::::
 :::::
-::::::
 
 :::: {.band .band-durazno}
 ::: band-inner
@@ -182,8 +182,8 @@ Sur mon <a href="projects.qmd" style="color: #0056b3; text-decoration: underline
 :::
 ::::
 
-:::: {.band .band-morada}
-::: band-inner
+::::: {.band .band-morada}
+:::: band-inner
 ## On travaille ensemble ?
 
 ### N'hésite pas à explorer mon site et à me contacter, je serai ravie d'échanger avec toi. – À bientôt !
@@ -193,8 +193,8 @@ Sur mon <a href="projects.qmd" style="color: #0056b3; text-decoration: underline
 :::
 
 [Me contacter](contact.qmd){.btn .btn-light}
-:::
 ::::
+:::::
 
 ::: calendly-badge
 ```{=html}

@@ -29,6 +29,8 @@ usethis::create_github_token()
 gitcreds::gitcreds_set()
 
 ## Git in terminal 
+git fetch origin
+git reset --soft origin/main
 git add -A
 git commit -m "lo que cambiaste"
 git push

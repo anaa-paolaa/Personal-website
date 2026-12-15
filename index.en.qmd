@@ -143,7 +143,7 @@ On my <a href="projects.qmd" style="color: #0056b3; text-decoration: underline;"
 ## Tools that I use
 
 ::: pills
-[R]{.pill .p1} [Python]{.pill .p2} [Quarto]{.pill .p1} [RStudio]{.pill .p2} [SQL]{.pill .p1} [Tableau]{.pill .p2} [QGIS]{.pill .p1}
+[R]{.pill .p1} [Python]{.pill .p2} [Quarto]{.pill .p1} [RStudio]{.pill .p2} [SQL]{.pill .p1} [Tableau]{.pill .p2} [QGIS]{.pill .p1} [RShiny]{.pill .p2}
 :::
 
 [See my portfolio](projects.qmd){.btn .btn-primary .btn-grande}

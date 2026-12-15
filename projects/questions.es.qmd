@@ -43,7 +43,7 @@ Decide de antemano cómo vas a tratar los valores `NA` y los puntos extremos (*o
 
 Documentar esta decisión evita sesgos más adelante en el análisis.
 
-**4. ¿Qué variables importan realmente?**
+#### **4. ¿Qué variables importan realmente?**
 
 Tener más datos no siempre significa obtener mejores resultados.
 
@@ -51,7 +51,7 @@ Identifica tu variable objetivo (lo que quieres explicar) y tus variables predic
 
 Esto te ayudará a evitar complejidades innecesarias y mantendrá tus scripts de R rápidos y fáciles de leer.
 
-**5. ¿Cómo voy a comunicar los resultados finales?**
+#### **5. ¿Cómo voy a comunicar los resultados finales?**
 
 Piensa en tu audiencia.
 
