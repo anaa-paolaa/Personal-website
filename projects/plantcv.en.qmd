@@ -1,0 +1,92 @@
+---
+title: "Plants and Code: 3 Steps to Start High-Throughput Image Analysis with PlantCV"
+description: "Blog post"
+author: Ana Valladares
+date: "2026-12-16"
+image: /images/pcv.png
+categories:
+  - Python
+  - Machine Learning
+  - Phenotyping
+  - Computer vision
+---
+
+Measuring plants by hand is slow. Measuring the pulp thickness of one fruit is fine, but counting hundreds of seeds across hundreds of fruits is a different story.
+
+This is the bottleneck that **high-throughput phenotyping (HTP)** tries to remove: collecting images of plants and extracting measurable traits from them automatically.
+
+Here is how to get started with **PlantCV**, an open-source Python package built for plant image analysis. At the end there is a short script to try on one of your own photos.
+
+#### Step 1: Isolate the plant (remove the background)
+
+Before measuring, your code has to separate the plant from the background. The simplest way is **thresholding**:
+
+-   Convert the image to another color space. The "a" channel of the LAB space is very good at separating green tissue from soil, pots or a neutral background (`pcv.rgb2gray_lab()`).
+-   Apply a threshold to get a binary mask: plant in white, background in black (`pcv.threshold.binary()`).
+-   Clean small noise with `pcv.fill()`.
+
+![Thresholding segmentation example](/images/guava.PNG){fig-align="center"}
+
+If you need to separate several tissues in the same image (background, skin, pulp, seeds), PlantCV also offers a multiclass Naive Bayes classifier that sorts each pixel by color. A tip: to train it, sample more images rather than more pixels per image.
+
+#### Step 2: Measure and calibrate
+
+With a clean mask, you can extract traits:
+
+-   `pcv.analyze.size()` returns area, perimeter, width, height and more.
+-   `pcv.analyze.color()` summarizes color, useful to track greenness or yellowing.
+-   `pcv.outputs.save_results()` saves everything to a CSV or JSON file.
+
+Always include **a size reference** in the frame (a ruler, a coin or a color card) so you can convert pixels into real units like cm². And if you change your scanner or camera resolution (DPI) halfway through a project, remember to update your pixel-to-centimeter factor.
+
+#### Step 3: Scale up
+
+Once your workflow works on one image, turn it into a `.py` script. PlantCV supports parallelization, so you can process hundreds of images at once and export a CSV table ready for statistics.
+
+*Going further (optional):* when two structures have colors that are too similar, like yellowish seeds on yellowish skin, you can add deep learning (instance segmentation, for example with Mask R-CNN). That is a topic for a future post.
+
+#### Try it yourself: remove the background and measure a plant
+
+This script takes **one photo**, removes the background and measures the plant.
+
+``` python
+from plantcv import plantcv as pcv
+
+pcv.params.debug = "plot" 
+
+# 1. Load the photo
+img, _, _ = pcv.readimage(filename="images/exguava.jpg")
+
+# 2. Isolate the plant (LAB "a" channel: green has low values)
+a = pcv.rgb2gray_lab(rgb_img=img, channel="a")
+mask = pcv.threshold.binary(gray_img=a, threshold=120, object_type="dark")
+mask = pcv.fill(bin_img=mask, size=200)
+
+# 3. Remove the background: the plant on a white background
+plant = pcv.apply_mask(img=img, mask=mask, mask_color="white")
+
+# 4. Measure and save
+pcv.analyze.size(img=img, labeled_mask=mask)
+pcv.outputs.save_results(filename="results.csv", outformat="csv")
+```
+
+The `results.csv` file contains the plant's area, perimeter, width and height, in pixels. To convert them to cm, use your size reference.
+
+A few things to adjust:
+
+-   The **threshold** (`120`) and the `fill` size are example values. Change them while looking at the images shown at each step.
+-   The code uses the current PlantCV 4 style. Function names change between versions, so if something fails, check the [PlantCV documentation](https://docs.plantcv.org).
+
+#### Wrapping up
+
+You do not need complex algorithms to get started: **isolate**, **measure** and **scale up**.
+
+Which trait would you like to measure first?
+
+***If you have questions about the analysis you want to do, get in touch to plan a session!***
+
+References:
+
+-   Gehan MA, Fahlgren N, Abbasi A, et al. (2017). PlantCV v2: Image analysis software for high-throughput plant phenotyping. *PeerJ* 5: e4088. [doi:10.7717/peerj.4088](https://doi.org/10.7717/peerj.4088)
+-   [PlantCV documentation](https://docs.plantcv.org)
+-   This post was written with the help of Claude (Anthropic's AI), based on my own original ideas and experience.

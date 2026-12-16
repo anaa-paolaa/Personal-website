@@ -1,59 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://av-stats.com/projects/questions.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <loc>/es/about.html</loc>
+    <lastmod>2026-12-16T09:29:21.210Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/projects/Errors.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <loc>/es/projects.html</loc>
+    <lastmod>2026-12-16T09:29:21.524Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/projects/botany1.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <loc>/es/projects/fapdra.html</loc>
+    <lastmod>2026-12-16T09:29:21.504Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/projects/websit.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <loc>/es/projects/websit.html</loc>
+    <lastmod>2026-12-16T09:29:21.519Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/projects/guava.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <loc>/es/projects/wheat.html</loc>
+    <lastmod>2026-12-16T09:29:21.522Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/projects.html</loc>
-    <lastmod>2026-12-15T16:05:40.116Z</lastmod>
+    <loc>/es/projects/Errors.html</loc>
+    <lastmod>2026-12-16T09:29:21.499Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/questions.html</loc>
+    <lastmod>2026-12-16T09:29:21.517Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/contact.html</loc>
+    <lastmod>2026-12-16T09:29:21.213Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/botany1.html</loc>
+    <lastmod>2026-12-16T09:29:21.503Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/Viz.html</loc>
+    <lastmod>2026-12-16T09:29:21.501Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/forests.html</loc>
+    <lastmod>2026-12-16T09:29:21.507Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/guava.html</loc>
+    <lastmod>2026-12-16T09:29:21.514Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/fspad.html</loc>
+    <lastmod>2026-12-16T09:29:21.510Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/projects/plantcv.html</loc>
+    <lastmod>2026-12-16T09:29:21.516Z</lastmod>
+  </url>
+  <url>
+    <loc>/es/index.html</loc>
+    <lastmod>2026-12-16T09:29:21.494Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/about.html</loc>
+    <lastmod>2026-12-16T09:29:58.233Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects.html</loc>
+    <lastmod>2026-12-16T09:29:58.527Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/fapdra.html</loc>
+    <lastmod>2026-12-16T09:29:58.497Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/websit.html</loc>
+    <lastmod>2026-12-16T09:29:58.516Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/wheat.html</loc>
+    <lastmod>2026-12-16T09:29:58.522Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/Errors.html</loc>
+    <lastmod>2026-12-16T09:29:58.490Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/questions.html</loc>
+    <lastmod>2026-12-16T09:29:58.514Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/contact.html</loc>
+    <lastmod>2026-12-16T09:29:58.236Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/botany1.html</loc>
+    <lastmod>2026-12-16T09:29:58.495Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/Viz.html</loc>
+    <lastmod>2026-12-16T09:29:58.492Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/forests.html</loc>
+    <lastmod>2026-12-16T09:29:58.500Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/guava.html</loc>
+    <lastmod>2026-12-16T09:29:58.508Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/fspad.html</loc>
+    <lastmod>2026-12-16T09:29:58.504Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/projects/plantcv.html</loc>
+    <lastmod>2026-12-16T09:29:58.511Z</lastmod>
+  </url>
+  <url>
+    <loc>/en/index.html</loc>
+    <lastmod>2026-12-16T09:29:58.483Z</lastmod>
   </url>
   <url>
     <loc>https://av-stats.com/about.html</loc>
-    <lastmod>2026-12-15T16:05:40.111Z</lastmod>
+    <lastmod>2026-12-16T09:28:54.365Z</lastmod>
   </url>
   <url>
-    <loc>https://av-stats.com/contact.html</loc>
-    <lastmod>2026-12-15T16:05:40.112Z</lastmod>
-  </url>
-  <url>
-    <loc>https://av-stats.com/index.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
-  </url>
-  <url>
-    <loc>https://av-stats.com/projects/fspad.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
-  </url>
-  <url>
-    <loc>https://av-stats.com/projects/Viz.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
-  </url>
-  <url>
-    <loc>https://av-stats.com/projects/forests.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
-  </url>
-  <url>
-    <loc>https://av-stats.com/projects/wheat.html</loc>
-    <lastmod>2026-12-15T16:05:40.116Z</lastmod>
+    <loc>https://av-stats.com/projects.html</loc>
+    <lastmod>2026-12-16T09:28:54.644Z</lastmod>
   </url>
   <url>
     <loc>https://av-stats.com/projects/fapdra.html</loc>
-    <lastmod>2026-12-15T16:05:40.115Z</lastmod>
+    <lastmod>2026-12-16T09:28:54.631Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/websit.html</loc>
+    <lastmod>2026-12-16T09:28:54.640Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/wheat.html</loc>
+    <lastmod>2026-12-16T09:28:54.641Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/Errors.html</loc>
+    <lastmod>2026-12-16T09:28:54.624Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/questions.html</loc>
+    <lastmod>2026-12-16T09:28:54.638Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/contact.html</loc>
+    <lastmod>2026-12-16T09:28:54.366Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/botany1.html</loc>
+    <lastmod>2026-12-16T09:28:54.626Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/Viz.html</loc>
+    <lastmod>2026-12-16T09:28:54.625Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/forests.html</loc>
+    <lastmod>2026-12-16T09:28:54.633Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/guava.html</loc>
+    <lastmod>2026-12-16T09:28:54.636Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/fspad.html</loc>
+    <lastmod>2026-12-16T09:28:54.634Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/projects/plantcv.html</loc>
+    <lastmod>2026-12-16T09:28:54.637Z</lastmod>
+  </url>
+  <url>
+    <loc>https://av-stats.com/index.html</loc>
+    <lastmod>2026-12-16T09:28:54.619Z</lastmod>
   </url>
 </urlset>

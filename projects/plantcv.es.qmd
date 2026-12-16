@@ -1,0 +1,92 @@
+---
+title: "Plantas y código: 3 pasos para inicarse en el análisis de imágenes con PlantCV"
+description: "Blog post"
+author: Ana Valladares
+date: "2026-12-16"
+image: /images/pcv.png
+categories:
+  - Python
+  - Machine Learning
+  - Fenotipado
+  - Visión por computadora
+---
+
+Medir plantas a mano es lento. Medir el grosor de la pulpa de un solo fruto es razonable, pero contar cientos de semillas en cientos de frutos es otra historia. Este es el cuello de botella que busca eliminar el **fenotipado de alto rendimiento (HTP, por *high-throughput phenotyping*)**: capturar imágenes de plantas y extraer de ellas rasgos medibles de forma automática.
+
+Aquí te cuento cómo puedes empezar tu análisis con **PlantCV**, un paquete de Python de código abierto creado para analizar imágenes de plantas.
+
+Al final hay un script corto para probar con una de tus fotos.
+
+#### Paso 1: Aísla la planta (quita el fondo)
+
+Antes de medir, tu código tiene que separar la planta del fondo. La forma más simple es la **umbralización**:
+
+-   Convierte la imagen a otro espacio de color. El canal "a" del espacio LAB separa muy bien el tejido verde de la tierra, las macetas o un fondo neutro (`pcv.rgb2gray_lab()`).
+-   Aplica un umbral para obtener una máscara binaria: planta en blanco, fondo en negro (`pcv.threshold.binary()`).
+-   Limpia el ruido pequeño con `pcv.fill()`.
+
+![Ejemplo de segmentación por umbral](/images/guava.PNG){fig-align="center"}
+
+Si necesitas separar varios tejidos en la misma imagen (fondo, cáscara, pulpa, semillas), PlantCV también ofrece un clasificador Naive Bayes multiclase que clasifica cada píxel según su color. Un consejo: para entrenarlo, muestrea más imágenes en lugar de más píxeles por imagen.
+
+#### Paso 2: Mide y calibra
+
+Con una máscara limpia puedes extraer rasgos:
+
+-   `pcv.analyze.size()` devuelve área, perímetro, ancho, alto y más.
+-   `pcv.analyze.color()` resume el color, útil para seguir el verdor o el amarillamiento.
+-   `pcv.outputs.save_results()` guarda todo en un archivo CSV o JSON.
+
+Incluye siempre **una referencia de tamaño** en la imagen (una regla, una moneda o una carta de color) para convertir píxeles en unidades reales como cm². Y si cambias la resolución (DPI) de tu escáner o cámara a mitad de un proyecto, acuérdate de actualizar tu factor de píxeles a centímetros.
+
+#### Paso 3: Escala
+
+Cuando tu flujo funcione con una imagen, conviértelo en un script `.py`. PlantCV permite paralelizar el trabajo para procesar cientos de imágenes a la vez y exportar una tabla CSV lista para el análisis estadístico.
+
+*Para ir más lejos (opcional):* cuando dos estructuras tienen colores demasiado parecidos, como semillas amarillentas sobre una cáscara amarillenta, se puede sumar aprendizaje profundo (segmentación de instancias, por ejemplo con Mask R-CNN). Es un tema para una próxima publicación.
+
+#### Pruébalo tú: quita el fondo y mide una planta
+
+Este script toma **una foto**, quita el fondo y mide la planta.
+
+``` python
+from plantcv import plantcv as pcv
+
+pcv.params.debug = "plot"
+
+# 1. Cargar la foto
+img, _, _ = pcv.readimage(filename="images/exguava.jpg")
+
+# 2. Aislar la planta (canal "a" de LAB: el verde tiene valores bajos)
+a = pcv.rgb2gray_lab(rgb_img=img, channel="a")
+mask = pcv.threshold.binary(gray_img=a, threshold=120, object_type="dark")
+mask = pcv.fill(bin_img=mask, size=200)
+
+# 3. Quitar el fondo: la planta sobre fondo blanco
+planta = pcv.apply_mask(img=img, mask=mask, mask_color="white")
+
+# 4. Medir y guardar
+pcv.analyze.size(img=img, labeled_mask=mask)
+pcv.outputs.save_results(filename="resultados.csv", outformat="csv")
+```
+
+El archivo `resultados.csv` contiene el área, el perímetro, el ancho y el alto de la planta, en píxeles. Para convertirlos a cm, usa tu referencia de tamaño.
+
+Algunas cosas que ajustar:
+
+-   El **umbral** (`120`) y el tamaño de `fill` son valores de ejemplo. Cámbialos mirando las imágenes que se muestran en cada paso.
+-   El código usa el estilo actual de PlantCV 4. Los nombres de las funciones cambian entre versiones, así que, si algo falla, revisa la [documentación de PlantCV](https://docs.plantcv.org).
+
+#### Para terminar
+
+No necesitas algoritmos complejos para empezar: **aísla**, **mide** y **escala**.
+
+¿Qué rasgo te gustaría medir primero?
+
+***Si todavía tienes dudas de cómo realizar tu análisis ¡Contáctame para planear una sesión!***
+
+Referencias:
+
+-   Gehan MA, Fahlgren N, Abbasi A, et al. (2017). PlantCV v2: Image analysis software for high-throughput plant phenotyping. *PeerJ* 5: e4088. [doi:10.7717/peerj.4088](https://doi.org/10.7717/peerj.4088)
+-   [Documentación de PlantCV](https://docs.plantcv.org)
+-   Esta publicación fue escrita con la ayuda de Claude (la IA de Anthropic), a partir de mis propias ideas y experiencia.
